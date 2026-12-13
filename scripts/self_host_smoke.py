@@ -213,6 +213,8 @@ class Deployment:
         source = (ROOT / "infra/caddy/Caddyfile").read_text()
         source = source.replace("\nreven.wangyiyang.cc {\n", "\nhttps://localhost:8443 {\n\ttls internal\n", 1)
         assert "reven.wangyiyang.cc" not in source and "tls internal" in source
+        source = source.replace("\nsonar.wangyiyang.cc {", "\nhttp://sonar.localhost:8081 {", 1)
+        assert "sonar.wangyiyang.cc" not in source
         browser = self.https_browser(source, production=True)
         self.assert_static_mounts()
         index_digest = self.static_index_digest()

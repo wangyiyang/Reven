@@ -72,6 +72,9 @@ REVEN_ADMIN_PASSWORD=<ADMIN_PASSWORD>
 Caddy 在 443 提供正式 HTTPS 入口，通过 80 完成证书签发与 HTTP 跳转；域名 A/AAAA
 记录须指向服务器，公网 80/443 必须可达。Caddy 不接收认证变量，只负责反向代理与静态资源。
 
+同一 Caddy 还为 `sonar.wangyiyang.cc` 提供 HTTPS，转发至宿主机的 SonarQube
+`10.0.8.7:9004`。该路由随发布镜像中的 Caddyfile 同步，修改时需更新仓库配置。
+
 服务器配置的 `REVEN_PUBLIC_BASE_URL`（优先）或兼容别名 `PUBLIC_BASE_URL` 应为
 `https://reven.wangyiyang.cc`。HTTPS origin 决定会话 Cookie 的 Secure 属性与写请求同源校验，
 不会因 Caddy 到 API 的内部 HTTP 而降级。旧 Vercel 域的 Cookie 不会转移到 VPS 域，

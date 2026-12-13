@@ -36,6 +36,11 @@
 	}
 }
 
+# SonarQube 独立入口；应用运行在同一宿主机。
+sonar.wangyiyang.cc {
+	reverse_proxy 10.0.8.7:9004
+}
+
 # HTTPS 主站（2026-10-01 全站 TLS 化，Caddy 自动签发证书；签发依赖公网可达 80/443）
 reven.wangyiyang.cc {
 	import site_common
